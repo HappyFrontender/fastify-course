@@ -1,11 +1,13 @@
 import { buildApp } from './app.ts'
+import { config } from './config.ts'
 
 const app = buildApp()
 
 try {
   const address = await app.listen({
-    port: Number(process.env.PORT ?? 3000),
-    host: process.env.HOST ?? '127.0.0.1',
+    // Why: Never hardcode infrastructure config in server startup.
+    port: config.port,
+    host: config.host,
   })
 
   app.log.info({ address }, 'Server listening')

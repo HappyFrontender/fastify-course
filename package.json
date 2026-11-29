@@ -4,19 +4,15 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev": "node --watch src/server.ts",
-    "start": "node src/server.ts",
+    "dev": "node --env-file-if-exists=.env --watch src/server.ts",
+    "start": "node --env-file-if-exists=.env src/server.ts",
     "typecheck": "tsc --noEmit",
     "lint": "biome lint src test",
     "lint:fix": "biome lint --write src test",
     "format": "biome format --write src test",
     "format:check": "biome format --check src test",
     "check": "biome check src test",
-    "check:write": "biome check --write src test",
-    "lab:microtasks": "node src/labs/lesson-02/01-microtasks.ts",
-    "lab:timers": "node src/labs/lesson-02/02-timers.ts",
-    "lab:blocking": "node src/labs/lesson-02/03-blocking.ts",
-    "lab:concurrency": "node src/labs/lesson-02/04-concurrency.ts"
+    "check:write": "biome check --write src test"
   },
   "keywords": [],
   "author": "",
