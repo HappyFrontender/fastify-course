@@ -12,7 +12,11 @@
     "format": "biome format --write src test",
     "format:check": "biome format --check src test",
     "check": "biome check src test",
-    "check:write": "biome check --write src test"
+    "check:write": "biome check --write src test",
+    "lab:microtasks": "node src/labs/lesson-02/01-microtasks.ts",
+    "lab:timers": "node src/labs/lesson-02/02-timers.ts",
+    "lab:blocking": "node src/labs/lesson-02/03-blocking.ts",
+    "lab:concurrency": "node src/labs/lesson-02/04-concurrency.ts"
   },
   "keywords": [],
   "author": "",
