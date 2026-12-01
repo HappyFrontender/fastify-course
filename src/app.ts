@@ -1,8 +1,21 @@
 import { createReadStream } from 'node:fs'
 import Fastify from 'fastify'
+import { requestContext } from './request-context.ts'
 
 export function buildApp() {
   const app = Fastify({ logger: true })
+
+  // why: onRequest executes at the beginning of each request.
+  // We establish an isolated context before downstream handler run.
+  app.addHook('onRequest', (request, _reply, done) => {
+    requestContext.run(
+      {
+        requestId: request.id,
+        startedAt: Date.now(),
+      },
+      done,
+    )
+  })
 
   // Defining an example route for the root path
   // Notice that Fastify serializes the response as JSON by default!
@@ -11,6 +24,15 @@ export function buildApp() {
       message: 'Hello from Fastify',
       runtime: 'Node.js',
       framework: 'Fastify',
+    }
+  })
+
+  app.get('/context', async () => {
+    // The request context is available without passing it as an argument.
+    const context = requestContext.getStore()
+    return {
+      requestId: context?.requestId,
+      startedAt: context?.startedAt,
     }
   })
 

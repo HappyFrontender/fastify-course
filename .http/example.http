@@ -6,3 +6,6 @@ GET http://127.0.0.1:3000/health
 
 ### Download example file
 GET http://127.0.0.1:3000/download
+
+### Request context
+GET http://127.0.0.1:3000/context
